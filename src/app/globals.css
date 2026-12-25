@@ -1,0 +1,543 @@
+@import 'tailwindcss';
+
+:root {
+  --page: #f6f4f0;
+  --sheet: #fbf9f5;
+  --paper: #efe9df;
+  --ink: #171412;
+  --muted: #6b6562;
+  --accent: #ff4829;
+  --line: rgb(23 20 18 / 0.14);
+  --display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---- The scroll story ---- */
+
+.story {
+  position: relative;
+}
+
+.story-hero {
+  transform-origin: 0 0;
+}
+
+/* Fades the words in the card's book as the page zooms into it */
+.story-hero :is(.ea-book-page, .ea-book-cover-inside) > * {
+  filter: opacity(var(--story-ink, 1));
+}
+
+/* The same query as PINNED in ScrollStory.tsx */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (prefers-reduced-motion: no-preference) {
+  /* One screen that stays put, and 3.8 screens of scrolling that drive it */
+  .story {
+    height: 480svh;
+  }
+
+  .story-stage {
+    position: sticky;
+    top: var(--story-top, 0px);
+    overflow: clip;
+  }
+
+  .story-diary {
+    position: absolute;
+    inset: auto 0 0;
+    height: 100svh;
+    opacity: 0;
+  }
+
+  .story-stage[data-moving] :is(.story-hero, .story-diary) {
+    will-change: transform;
+  }
+
+  /* The middle of the pause on the open diary, where the Projects link lands */
+  .story-anchor {
+    position: absolute;
+    top: 190svh;
+  }
+}
+
+/* ---- The diary ---- */
+
+.dy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 24px 14px;
+  background: var(--paper);
+}
+
+.dy-book {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+.dy-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 24px;
+  padding: 28px 16px;
+  background: var(--sheet);
+}
+
+.dy-page-left {
+  border-radius: 12px 12px 0 0;
+}
+
+.dy-page-right {
+  padding-top: 2px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 24px 40px -28px rgb(23 20 18 / 0.45);
+}
+
+.dy-head {
+  grid-column: 1 / -1;
+}
+
+.dy-title {
+  font-family: var(--display);
+  font-size: clamp(44px, 13vw, 92px);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.dy-head p {
+  max-width: 34ch;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.dy-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* An open folder's files rise above its own cell, so it comes in front of its neighbours */
+.dy-cell[data-open] {
+  z-index: 5;
+}
+
+.dy-hint,
+.dy-ribbon {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  .dy {
+    padding: clamp(20px, 3.4svh, 40px) clamp(28px, 4vw, 72px) clamp(10px, 1.6svh, 18px);
+    gap: clamp(8px, 1.4svh, 14px);
+  }
+
+  .dy-book {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 480px;
+    border-radius: 14px;
+    /* The leaves underneath, then the shadow the whole book throws */
+    box-shadow:
+      0 3px 0 -1px #f3eee6,
+      0 5px 0 -1px #d9d0c1,
+      0 8px 0 -2px #f3eee6,
+      0 10px 0 -2px #d3c9b9,
+      0 40px 60px -30px rgb(23 20 18 / 0.5);
+  }
+
+  .dy-page {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2svh, 24px) clamp(16px, 2vw, 32px);
+    padding: clamp(18px, 3.4svh, 40px) clamp(24px, 3.2vw, 56px);
+  }
+
+  /* Each page sinks into the fold */
+  .dy-page-left {
+    border-radius: 14px 0 0 14px;
+    background: linear-gradient(to left, rgb(23 20 18 / 0.16), rgb(23 20 18 / 0.04) 5%, transparent 13%), var(--sheet);
+  }
+
+  .dy-page-right {
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(to right, rgb(23 20 18 / 0.16), rgb(23 20 18 / 0.04) 5%, transparent 13%), var(--sheet);
+    box-shadow: none;
+  }
+
+  .dy-head {
+    align-self: center;
+  }
+
+  .dy-title {
+    font-size: min(8vw, 15svh);
+  }
+
+  .dy-head p {
+    font-size: clamp(15px, 2.1svh, 19px);
+  }
+
+  .dy-ribbon {
+    display: block;
+    position: absolute;
+    top: -8px;
+    right: 7%;
+    width: 22px;
+    height: 74px;
+    background: var(--accent);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  }
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (prefers-reduced-motion: no-preference) {
+  .dy-hint {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+/* Reduced motion on a wide screen: the diary is an ordinary section, one screen tall */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (prefers-reduced-motion: reduce) {
+  .dy {
+    height: 100svh;
+    min-height: 620px;
+  }
+}
+
+/* Phones and tablets: the diary grows into place as it scrolls in */
+@media (max-width: 1023px), (max-aspect-ratio: 5/4) {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dy-book {
+        animation: dy-arrive linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+
+      @keyframes dy-arrive {
+        from {
+          transform: perspective(1200px) translateY(60px) rotateX(18deg) scale(0.8);
+        }
+        to {
+          transform: none;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .dy {
+    padding: 40px 24px;
+  }
+
+  .dy-page {
+    gap: 44px 24px;
+    padding: 44px 36px;
+  }
+
+  .dy-page-right {
+    padding-top: 2px;
+  }
+}
+
+/* Phones: one folder a row, so its files are big enough to read and tap */
+@media (max-width: 639px) {
+  .dy-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dy-page-right {
+    padding-block: 2px 36px;
+  }
+}
+
+/* ---- Case study ---- */
+
+html:has(.cs[open]) {
+  overflow: hidden;
+}
+
+.cs {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--page);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs {
+    transform: translateY(100%);
+    transition:
+      transform 0.7s var(--ease),
+      overlay 0.7s allow-discrete,
+      display 0.7s allow-discrete;
+  }
+
+  .cs[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .cs[open] {
+      transform: translateY(100%);
+    }
+  }
+}
+
+.cs-page {
+  width: min(100% - 32px, 1160px);
+  margin-inline: auto;
+  padding-bottom: 40px;
+}
+
+.cs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: 14px;
+}
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-inline: 16px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cs-head {
+  padding-block: clamp(28px, 6vw, 72px) clamp(32px, 5vw, 64px);
+}
+
+.cs-title {
+  font-family: var(--display);
+  font-size: clamp(52px, 12.5vw, 168px);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  color: var(--accent);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  outline: none;
+}
+
+.cs-summary {
+  max-width: 24ch;
+  margin-top: 28px;
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.cs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+  margin-top: 36px;
+  font-size: 17px;
+}
+
+.cs-meta dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.cs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 32px;
+}
+
+.cs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-bottom: 2px solid var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cs-shot {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -36px rgb(23 20 18 / 0.6);
+}
+
+.cs-row {
+  display: grid;
+  gap: 16px 48px;
+  padding-block: clamp(36px, 5vw, 72px);
+}
+
+.cs-row h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.cs-lead {
+  max-width: 40ch;
+  font-size: clamp(20px, 2.2vw, 28px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.cs-built {
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.cs-built li {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.cs-decisions {
+  display: grid;
+  gap: 32px 40px;
+}
+
+.cs-decisions h4 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cs-decisions p {
+  max-width: 46ch;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.cs-stack {
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.cs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 72px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.cs-facts strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(44px, 6vw, 80px);
+  font-stretch: 75%;
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+.cs-facts span {
+  font-size: 17px;
+}
+
+.cs-shot + .cs-row + .cs-facts + .cs-row {
+  padding-bottom: clamp(36px, 5vw, 72px);
+}
+
+.cs-next {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 24px;
+  width: 100%;
+  margin-top: 24px;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--page);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cs-next span {
+  grid-column: 1 / -1;
+  font-size: 17px;
+}
+
+.cs-next strong {
+  font-family: var(--display);
+  font-size: clamp(34px, 6vw, 80px);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.cs-next svg {
+  color: var(--accent);
+  transition: transform 0.45s var(--ease);
+}
+
+.cs :is(.cs-back, .cs-link, .cs-next):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .cs-back:hover {
+    background: #3a322d;
+  }
+
+  .cs-next:hover svg {
+    transform: translateX(8px);
+  }
+}
+
+@media (min-width: 900px) {
+  .cs-row {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .cs-decisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
