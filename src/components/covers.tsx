@@ -83,12 +83,64 @@ const CoverSteel = (props: CoverProps) => (
   </svg>
 )
 
+// MSHRIY Group: a building with one system switched on
+const CoverBuilding = (props: CoverProps) => (
+  <svg {...cover} {...props}>
+    <rect width='100' height='139' fill='#cfe5e1' />
+    <rect y='120' width='100' height='19' fill='#b5d5cf' />
+    <rect x='16' y='88' width='24' height='32' fill='#a3cac3' />
+    <rect x='40' y='68' width='42' height='52' fill='#f0f8f5' />
+    {Array.from({ length: 9 }, (_, index) => (
+      <rect
+        key={index}
+        x={46 + (index % 3) * 11}
+        y={75 + Math.floor(index / 3) * 14}
+        width='8'
+        height='8'
+        rx='1'
+        fill={index === 4 ? '#ff9f80' : '#86b8af'}
+      />
+    ))}
+    <path d='M22 96h12M22 104h12M22 112h12' stroke='#f0f8f5' strokeWidth='3' strokeLinecap='round' />
+  </svg>
+)
+
+// BizCivitas: people around a shared centre
+const CoverNetwork = (props: CoverProps) => (
+  <svg {...cover} {...props}>
+    <rect width='100' height='139' fill='#f3dfe3' />
+    <g transform='translate(0 -13)'>
+      <path d='M50 95 22 76M50 95l28-19M50 95 18 108M50 95l32 13M50 95v29M22 76h56M18 108l32 16 32-16' fill='none' stroke='#d3a3ae' strokeWidth='2.6' />
+      {[[22, 76], [78, 76], [18, 108], [82, 108], [50, 124]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r='6' fill='#fbf1f3' stroke='#c18997' strokeWidth='3' />
+      ))}
+      <circle cx='50' cy='95' r='10' fill='#ff9f80' />
+    </g>
+  </svg>
+)
+
+// Care Group: a lens implant with its two curved arms
+const CoverLens = (props: CoverProps) => (
+  <svg {...cover} {...props}>
+    <rect width='100' height='139' fill='#d9e0f2' />
+    <g transform='translate(0 -7)'>
+      <path d='M30 88c-2-18 24-26 44-16M70 100c2 18-24 26-44 16' fill='none' stroke='#8ea2d2' strokeWidth='5' strokeLinecap='round' />
+      <circle cx='50' cy='94' r='21' fill='#f2f5fc' stroke='#8ea2d2' strokeWidth='3' />
+      <circle cx='50' cy='94' r='12' fill='#c3cfea' />
+      <circle cx='50' cy='94' r='5' fill='#ff9f80' />
+    </g>
+  </svg>
+)
+
 export const COVER_ART = {
   film: CoverFilm,
   ledger: CoverLedger,
   hanger: CoverHanger,
   stamps: CoverStamps,
-  steel: CoverSteel
+  steel: CoverSteel,
+  building: CoverBuilding,
+  network: CoverNetwork,
+  lens: CoverLens
 }
 
 export type CoverArt = keyof typeof COVER_ART

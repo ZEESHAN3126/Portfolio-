@@ -32,6 +32,7 @@ export interface ProjectFolder {
   projects: Project[]
 }
 
+/** In order of priority. A folder shows at most four projects */
 export const folders: ProjectFolder[] = [
   {
     id: 'limitless',
@@ -116,6 +117,152 @@ export const folders: ProjectFolder[] = [
         ],
         stack: ['React 19', 'TypeScript', 'PHP 8.3', 'MariaDB', 'Tailwind CSS'],
         shots: [{ src: '/work/ops-1.webp', alt: 'Sign-in screen of Limitless Operations' }]
+      }
+    ]
+  },
+  {
+    id: 'websites',
+    label: 'Company websites',
+    art: 'aurora',
+    seed: 3,
+    projects: [
+      {
+        id: 'mshriy',
+        name: 'MSHRIY Group',
+        tag: 'Website',
+        year: '2026',
+        role: 'Designer and developer',
+        status: 'In progress',
+        summary: 'One website for three building automation companies.',
+        brief:
+          'MSHRIY engineers the systems that run buildings. The new site brings three companies and a large catalogue together, and explains technical work to people who are not engineers.',
+        built: [
+          'An interactive 3D building that shows each system at work',
+          'A catalogue with a page for every product',
+          'An air handling unit you can run yourself in the browser',
+          'Solution, company, careers and news pages'
+        ],
+        decisions: [
+          {
+            title: 'Fast pages, then the 3D',
+            text: 'Every page is ready-made HTML, so text and links appear first and the 3D building joins in after.'
+          },
+          {
+            title: 'Every product knows its owner',
+            text: 'Each product and enquiry belongs to one of the three companies, so a message always reaches the right team.'
+          }
+        ],
+        facts: [
+          { value: '146', label: 'products' },
+          { value: '3', label: 'companies' },
+          { value: '60 fps', label: 'target for the 3D hero' }
+        ],
+        stack: ['React 19', 'TypeScript', 'Vite', 'Three.js', 'GSAP', 'PHP'],
+        links: [{ label: 'Open the preview', href: 'https://mshriy.vercel.app' }],
+        shots: [
+          { src: '/work/mshriy-1.webp', alt: 'MSHRIY home page with an interactive 3D building' },
+          { src: '/work/mshriy-2.webp', alt: 'Wheel of industries on the MSHRIY site' }
+        ]
+      },
+      {
+        id: 'bizcivitas',
+        name: 'BizCivitas',
+        tag: 'Networking',
+        year: '2026',
+        role: 'Designer and developer',
+        status: 'Prototype',
+        summary: 'A business network presented as a place, not a form.',
+        brief:
+          'BizCivitas connects business owners through chapters, events and retreats. The prototype shows what membership feels like before asking anyone to join.',
+        built: [
+          'One long page in ten sections',
+          'Five 3D scenes, from a network of industries to a phone running the app',
+          'A side-by-side comparison of memberships',
+          'A step-by-step enquiry form'
+        ],
+        decisions: [
+          {
+            title: 'Calm where it counts',
+            text: 'I removed the tilt effects from the form so that typing and tapping stay steady.'
+          }
+        ],
+        facts: [
+          { value: '5', label: '3D scenes' },
+          { value: '10', label: 'sections' }
+        ],
+        stack: ['React', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Zod'],
+        links: [{ label: 'Open the prototype', href: 'https://bllp.vercel.app' }],
+        shots: [
+          { src: '/work/bizcivitas-1.webp', alt: 'BizCivitas home page over a photo of a business event' },
+          { src: '/work/bizcivitas-2.webp', alt: 'The values of BizCivitas shown as cards' }
+        ]
+      },
+      {
+        id: 'care-group',
+        name: 'Care Group',
+        tag: 'First version',
+        year: '2026',
+        role: 'Designer and developer',
+        status: 'Prototype',
+        summary: 'A bright, calm site for a maker of eye surgery lenses.',
+        brief:
+          'Care Group makes lenses that replace or support the one inside the eye. The first version puts a lens in the middle of the page and lets visitors turn it around.',
+        built: [
+          'A 3D lens on the home page that you can drag to examine',
+          'Separate paths for professionals, patients, partners and research',
+          'Menus for the product range and the lens calculators',
+          'Sections for technology, manufacturing, evidence and global presence'
+        ],
+        decisions: [
+          {
+            title: 'A lens drawn in code',
+            text: 'The lens is shaped by code instead of loaded as a model file, so its curves, edge and arms can all be adjusted.'
+          },
+          {
+            title: 'Light, then dark',
+            text: 'This version is white and quiet. Version B takes the same content in a dark direction with the original product models.'
+          }
+        ],
+        stack: ['React 19', 'TypeScript', 'React Three Fiber', 'Framer Motion', 'Tailwind CSS'],
+        links: [
+          { label: 'Open the first version', href: 'https://care-group-beta.vercel.app' },
+          { label: 'Compare version B', href: 'https://care-group-git-version-b-zeeshan1236.vercel.app' }
+        ],
+        shots: [
+          { src: '/work/caregroup-a-1.webp', alt: 'Care Group home page with a large 3D lens beside the headline' },
+          { src: '/work/caregroup-a-2.webp', alt: 'Four paths for professionals, patients, partners and innovation' }
+        ]
+      },
+      {
+        id: 'care-group-b',
+        name: 'Care Group, version B',
+        tag: 'Eye care',
+        year: '2026',
+        role: 'Designer and developer',
+        status: 'Prototype',
+        summary: 'Eye surgery products, explained with real 3D models.',
+        brief:
+          'A lens implant is a few millimetres wide and hard to picture. This prototype lets surgeons and patients look at the products from every side.',
+        built: [
+          'A home page that guides surgeons, patients and partners separately',
+          'A 3D viewer using the original product models',
+          'A clear way through a large product range'
+        ],
+        decisions: [
+          {
+            title: 'Two audiences, two voices',
+            text: 'Surgeons get specifications and patients get plain explanations, from the same home page.'
+          }
+        ],
+        stack: ['React 19', 'TypeScript', 'React Three Fiber', 'Framer Motion'],
+        links: [
+          { label: 'Open version B', href: 'https://care-group-git-version-b-zeeshan1236.vercel.app' },
+          { label: 'Compare the first version', href: 'https://care-group-beta.vercel.app' }
+        ],
+        shots: [
+          { src: '/work/caregroup-1.webp', alt: 'Care Group version B home page: advancing vision, engineering precision' },
+          { src: '/work/caregroup-2.webp', alt: 'Paths for professionals, patients and partners' }
+        ]
       }
     ]
   },
@@ -288,48 +435,11 @@ export const folders: ProjectFolder[] = [
     ]
   },
   {
-    id: 'websites',
-    label: 'Company websites',
-    art: 'aurora',
-    seed: 3,
+    id: 'concepts',
+    label: 'Website concepts',
+    art: 'glacier',
+    seed: 9,
     projects: [
-      {
-        id: 'mshriy',
-        name: 'MSHRIY Group',
-        tag: 'Website',
-        year: '2026',
-        role: 'Designer and developer',
-        status: 'In progress',
-        summary: 'One website for three building automation companies.',
-        brief:
-          'MSHRIY engineers the systems that run buildings. The new site brings three companies and a large catalogue together, and explains technical work to people who are not engineers.',
-        built: [
-          'An interactive 3D building that shows each system at work',
-          'A catalogue with a page for every product',
-          'An air handling unit you can run yourself in the browser',
-          'Solution, company, careers and news pages'
-        ],
-        decisions: [
-          {
-            title: 'Fast pages, then the 3D',
-            text: 'Every page is ready-made HTML, so text and links appear first and the 3D building joins in after.'
-          },
-          {
-            title: 'Every product knows its owner',
-            text: 'Each product and enquiry belongs to one of the three companies, so a message always reaches the right team.'
-          }
-        ],
-        facts: [
-          { value: '146', label: 'products' },
-          { value: '3', label: 'companies' },
-          { value: '60 fps', label: 'target for the 3D hero' }
-        ],
-        stack: ['React 19', 'TypeScript', 'Vite', 'Three.js', 'GSAP', 'PHP'],
-        shots: [
-          { src: '/work/mshriy-1.webp', alt: 'MSHRIY home page with an interactive 3D building' },
-          { src: '/work/mshriy-2.webp', alt: 'Wheel of industries on the MSHRIY site' }
-        ]
-      },
       {
         id: 'canweld',
         name: 'Canweld Fabricators',
@@ -357,73 +467,6 @@ export const folders: ProjectFolder[] = [
         shots: [
           { src: '/work/canweld-1.webp', alt: 'Canweld home page with a 3D steel frame being assembled' },
           { src: '/work/canweld-2.webp', alt: 'List of Canweld services beside a workshop photo' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'concepts',
-    label: 'Website concepts',
-    art: 'glacier',
-    seed: 9,
-    projects: [
-      {
-        id: 'care-group',
-        name: 'Care Group',
-        tag: 'Eye care',
-        year: '2026',
-        role: 'Designer and developer',
-        status: 'Prototype',
-        summary: 'Eye surgery products, explained with real 3D models.',
-        brief:
-          'A lens implant is a few millimetres wide and hard to picture. This prototype lets surgeons and patients look at the products from every side.',
-        built: [
-          'A home page that guides surgeons, patients and partners separately',
-          'A 3D viewer using the original product models',
-          'A clear way through a large product range'
-        ],
-        decisions: [
-          {
-            title: 'Two audiences, two voices',
-            text: 'Surgeons get specifications and patients get plain explanations, from the same home page.'
-          }
-        ],
-        stack: ['React 19', 'TypeScript', 'React Three Fiber', 'Framer Motion'],
-        shots: [
-          { src: '/work/caregroup-1.webp', alt: 'Care Group home page: advancing vision, engineering precision' },
-          { src: '/work/caregroup-2.webp', alt: 'Paths for professionals, patients and partners' }
-        ]
-      },
-      {
-        id: 'bizcivitas',
-        name: 'BizCivitas',
-        tag: 'Networking',
-        year: '2026',
-        role: 'Designer and developer',
-        status: 'Prototype',
-        summary: 'A business network presented as a place, not a form.',
-        brief:
-          'BizCivitas connects business owners through chapters, events and retreats. The prototype shows what membership feels like before asking anyone to join.',
-        built: [
-          'One long page in ten sections',
-          'Five 3D scenes, from a network of industries to a phone running the app',
-          'A side-by-side comparison of memberships',
-          'A step-by-step enquiry form'
-        ],
-        decisions: [
-          {
-            title: 'Calm where it counts',
-            text: 'I removed the tilt effects from the form so that typing and tapping stay steady.'
-          }
-        ],
-        facts: [
-          { value: '5', label: '3D scenes' },
-          { value: '10', label: 'sections' }
-        ],
-        stack: ['React', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Zod'],
-        shots: [
-          { src: '/work/bizcivitas-1.webp', alt: 'BizCivitas home page over a photo of a business event' },
-          { src: '/work/bizcivitas-2.webp', alt: 'The values of BizCivitas shown as cards' }
         ]
       },
       {

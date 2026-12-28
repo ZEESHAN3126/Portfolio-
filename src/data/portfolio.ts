@@ -43,6 +43,42 @@ export const hero = {
       href: 'https://limitlessproductions.in'
     },
     {
+      label: 'MSHRIY',
+      title: 'MSHRIY Group',
+      coverLines: ['MSHRIY'],
+      topics: ['Website', '3D', 'Preview'],
+      art: 'building',
+      colors: { cover: '#cfe5e1', type: '#171412', spine: '#86b8af' },
+      chapter: 'Company site',
+      chapterTitle: 'Buildings, explained',
+      text: 'One site for three building automation companies, with a 3D building to explore.',
+      href: 'https://mshriy.vercel.app'
+    },
+    {
+      label: 'BizCivitas',
+      title: 'BizCivitas',
+      coverLines: ['Biz', 'Civitas'],
+      topics: ['Website', 'Network', '3D'],
+      art: 'network',
+      colors: { cover: '#f3dfe3', type: '#171412', spine: '#d3a3ae' },
+      chapter: 'Prototype',
+      chapterTitle: 'A place to belong',
+      text: 'A business network shown as a place, with five 3D scenes along the way.',
+      href: 'https://bllp.vercel.app'
+    },
+    {
+      label: 'Care Group',
+      title: 'Care Group',
+      coverLines: ['Care', 'Group'],
+      topics: ['Website', 'Eye care', '3D'],
+      art: 'lens',
+      colors: { cover: '#d9e0f2', type: '#171412', spine: '#8ea2d2' },
+      chapter: 'Prototype',
+      chapterTitle: 'A lens up close',
+      text: 'Eye surgery lenses you can turn around in 3D, designed in two versions.',
+      href: 'https://care-group-beta.vercel.app'
+    },
+    {
       label: 'Operations',
       title: 'Limitless Operations',
       coverLines: ['Limitless', 'Opera-', 'tions'],
