@@ -585,7 +585,8 @@ html:has(.cs[open]) {
 
 .ct-row {
   display: grid;
-  gap: 4px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
   padding-block: 18px;
   border-top: 1px solid var(--line);
   transition: color 0.3s;
@@ -603,6 +604,27 @@ html:has(.cs[open]) {
   overflow-wrap: anywhere;
 }
 
+/* The accent disc of the navbar's contact button, spanning the label and the value on a phone */
+.ct-icon {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  transition:
+    background-color 0.3s,
+    transform 0.45s var(--ease);
+}
+
+.ct-row:active .ct-icon {
+  transform: scale(0.92);
+}
+
 .ct-row:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -612,6 +634,10 @@ html:has(.cs[open]) {
   .ct-row:hover {
     color: var(--accent);
   }
+
+  .ct-row:hover .ct-icon {
+    background: var(--ink);
+  }
 }
 
 @media (min-width: 640px) {
@@ -620,8 +646,12 @@ html:has(.cs[open]) {
   }
 
   .ct-row {
-    grid-template-columns: 120px minmax(0, 1fr);
-    align-items: baseline;
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .ct-icon {
+    grid-area: 1 / 3;
   }
 }
 
