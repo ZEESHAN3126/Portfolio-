@@ -104,6 +104,7 @@ export const hero = {
     ]
   },
   socialLinks: [
+    { label: '+91 70432 55355', href: 'tel:+917043255355' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zeeshan-vahora-890535237' },
     { label: 'Instagram', href: 'https://www.instagram.com/unfilteredzeeshan' }
   ]
