@@ -1,3 +1,4 @@
+import type { ContactProps } from '@/components/Contact'
 import type { EliasProps } from '@/components/Elias'
 
 /** Everything the hero says. Edit the words here; the layout lives in components/Elias.tsx */
@@ -13,7 +14,7 @@ export const hero = {
       { label: 'GitHub', href: 'https://github.com/ZEESHAN3126' }
     ]
   },
-  navCta: { label: 'Contact', href: 'mailto:vahorazeeshan2@gmail.com' },
+  navCta: { label: 'Contact', href: '#contact' },
   navStatus: { label: 'Building', detail: 'Stylinger' },
   name: { first: 'Zeeshan', last: 'Vahora' },
   intro: {
@@ -109,3 +110,16 @@ export const hero = {
     { label: 'Instagram', href: 'https://www.instagram.com/unfilteredzeeshan' }
   ]
 } satisfies EliasProps
+
+/** The contact section at the end of the page */
+export const contact = {
+  title: 'Contact',
+  text: 'Have a project in mind, or just want to say hello? Call, email or message me.',
+  items: [
+    { label: 'Phone', value: '+91 70432 55355', href: 'tel:+917043255355' },
+    { label: 'Email', value: 'vahorazeeshan2@gmail.com', href: 'mailto:vahorazeeshan2@gmail.com' },
+    { label: 'LinkedIn', value: 'Zeeshan Vahora', href: 'https://www.linkedin.com/in/zeeshan-vahora-890535237' },
+    { label: 'Instagram', value: '@unfilteredzeeshan', href: 'https://www.instagram.com/unfilteredzeeshan' },
+    { label: 'GitHub', value: 'ZEESHAN3126', href: 'https://github.com/ZEESHAN3126' }
+  ]
+} satisfies ContactProps

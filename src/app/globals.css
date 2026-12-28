@@ -541,3 +541,98 @@ html:has(.cs[open]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---- Contact ---- */
+
+.ct {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: 72px 16px;
+  background: var(--page);
+}
+
+.ct-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.ct-title {
+  font-family: var(--display);
+  font-size: clamp(64px, 19vw, 168px);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.86;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.ct-text {
+  max-width: 34ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.ct-list {
+  border-bottom: 1px solid var(--line);
+}
+
+.ct-row {
+  display: grid;
+  gap: 4px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+  transition: color 0.3s;
+}
+
+.ct-label {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.ct-value {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.ct-row:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ct-row:hover {
+    color: var(--accent);
+  }
+}
+
+@media (min-width: 640px) {
+  .ct {
+    padding-inline: 40px;
+  }
+
+  .ct-row {
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ct-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 80px;
+  }
+
+  .ct-title {
+    font-size: clamp(110px, 11.5vw, 168px);
+  }
+}
